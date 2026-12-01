@@ -2,6 +2,7 @@ export const STORAGE_KEY='ipsonote-teacher-ut-v1';
 export const intents=['미확인','입소 희망','확인 중','입소 포기'];
 export const recruitmentClasses=['0세반','1세반','2세반','3세반','4세반','5세반','0~2세 장애아','3~5세 장애아','6세 이상 장애아'];
 export function normalizeCapacity(values={}){return Object.fromEntries(recruitmentClasses.map(age=>[age,Number.isSafeInteger(values[age])&&values[age]>=0?values[age]:0]));}
+export function recruitmentCapacity(state,group,age){if(group!=='신학기')return null;const values=normalizeCapacity(state.capacity);return age==='전체 반'?Object.values(values).reduce((a,b)=>a+b,0):values[age]??null;}
 export function saveCapacity(state,values){const next={};for(const age of recruitmentClasses){const raw=values[age],n=Number(raw);if(raw===undefined||String(raw).trim()===''||!Number.isSafeInteger(n)||n<0)throw new Error('모집 인원은 0 이상의 정수로 입력해 주세요.');next[age]=n;}state.capacity=next;return next;}
 export function recruitmentConfirmed(children){const counts=normalizeCapacity();for(const c of children){if(!c.confirmed||c.group!=='신학기')continue;let age=c.age;if(c.disability&&c.disability!=='해당 없음'){const n=Number.parseInt(c.age);age=n<=2?'0~2세 장애아':n<=5?'3~5세 장애아':'6세 이상 장애아';}if(Object.hasOwn(counts,age))counts[age]++;}return counts;}
 const copy=x=>structuredClone(x);
