@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Circular avatar / Person" clip-path="url(#clip0_0_100)">
+<path id="Vector" d="M12 24C18.6274 24 24 18.6274 24 12C24 5.37258 18.6274 0 12 0C5.37258 0 0 5.37258 0 12C0 18.6274 5.37258 24 12 24Z" fill="#F2F7FF"/>
+<path id="Vector_2" d="M12 12.25C13.933 12.25 15.5 10.683 15.5 8.75C15.5 6.817 13.933 5.25 12 5.25C10.067 5.25 8.5 6.817 8.5 8.75C8.5 10.683 10.067 12.25 12 12.25Z" fill="#8995A5"/>
+<path id="Vector_3" d="M5.25 20C5.5 15.95 7.9 13.75 12 13.75C16.1 13.75 18.5 15.95 18.75 20C16.763 21.3634 14.4098 22.0932 12 22.0932C9.59023 22.0932 7.23696 21.3634 5.25 20Z" fill="#8995A5"/>
+</g>
+<defs>
+<clipPath id="clip0_0_100">
+<rect width="24" height="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -3,5 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node build.mjs", "test": "node --test tests/*.test.mjs", "check": "node --check app.js && node --check config.js && node --check core.js && node --check mobile-design.js" }
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check app.js && node --check config.js && node --check core.js && node --check mobile-design.js && node --check teacher/teacher.js && node --check teacher/model.js"
+  }
 }
