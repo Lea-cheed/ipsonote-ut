@@ -1,4 +1,4 @@
-import {STORAGE_KEY,makeState,historyFor,saveConsultation,changeAdmission,matchesQuery,filterCalls,makeEvidence,linkChild,csv} from './model.js';
+import {STORAGE_KEY,makeState,historyFor,saveConsultation,changeAdmission,matchesQuery,filterCalls,makeEvidence,linkChild,csv} from './model.js?v=20261201-2';
 
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const asset=(file,w=24,h=w)=>`<span class="icon"><img src="assets/${file}.svg" width="${w}" height="${h}" alt=""></span>`;
