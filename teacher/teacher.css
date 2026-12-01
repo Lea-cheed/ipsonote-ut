@@ -11,3 +11,22 @@
 .table th:nth-child(2),.table td:nth-child(2){padding-left:10px;padding-right:10px;text-overflow:clip}.evidence .table td:nth-child(2){padding-left:10px}
 
 .intent-value{font-size:14px;font-weight:400;color:var(--blue);white-space:nowrap}.intent-value[data-intent="미확인"]{color:var(--muted)}.intent-value[data-intent="확인 중"]{color:var(--amber)}.intent-value[data-intent="입소 포기"]{color:var(--red)}
+
+.recruitment-panel{background:#f9fdff;border:1px solid #cedde7;padding:24px 20px 16px;max-width:1400px}
+.recruitment-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:8px;min-height:32px}
+.recruitment-heading h2{font-size:16px;line-height:22px;font-weight:600;color:#35434e}
+.recruitment-heading h2::before{content:'○';margin-right:6px;font-weight:400}
+.recruitment-save{border-radius:2px;border:1px solid #909ca3;min-height:30px;padding:4px 16px;color:#333;background:#fff;font-weight:400}
+.recruitment-scroll{overflow-x:auto}
+.recruitment-table{width:100%;min-width:1000px;border-collapse:collapse;table-layout:fixed;text-align:center;font-size:14px;line-height:18px}
+.recruitment-table th{height:36px;border:1px solid #bacfdc;background:#d6eaf8;color:#30526a;font-weight:500;padding:6px 4px;white-space:nowrap}
+.recruitment-table td{height:38px;background:#fff;border:1px solid #cfdee8;padding:0;color:#384956}
+.recruitment-table input{width:100%;height:36px;border:1px solid transparent;border-radius:0;background:#fff;text-align:center;color:#384956;padding:6px 4px;appearance:textfield;-moz-appearance:textfield}
+.recruitment-table input::-webkit-inner-spin-button,.recruitment-table input::-webkit-outer-spin-button{appearance:none;margin:0}
+.recruitment-table input:focus{outline:2px solid #9dba55;outline-offset:-2px;background:#fffde8}
+.recruitment-table .recruitment-total{background:#f6faf0;color:#384956}
+.recruitment-total output{display:block;line-height:36px}
+.confirmed-heading{margin-top:20px}
+.confirmed-table td{background:#f8fbfd}
+.recruitment-hint{margin-top:12px;color:#6b7684;font-size:13px;line-height:20px}
+@media(max-width:760px){.recruitment-panel{padding:16px 12px}.recruitment-heading h2{font-size:15px}}

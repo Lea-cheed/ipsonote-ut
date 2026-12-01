@@ -1,5 +1,9 @@
 export const STORAGE_KEY='ipsonote-teacher-ut-v1';
 export const intents=['미확인','입소 희망','확인 중','입소 포기'];
+export const recruitmentClasses=['0세반','1세반','2세반','3세반','4세반','5세반','0~2세 장애아','3~5세 장애아','6세 이상 장애아'];
+export function normalizeCapacity(values={}){return Object.fromEntries(recruitmentClasses.map(age=>[age,Number.isSafeInteger(values[age])&&values[age]>=0?values[age]:0]));}
+export function saveCapacity(state,values){const next={};for(const age of recruitmentClasses){const raw=values[age],n=Number(raw);if(raw===undefined||String(raw).trim()===''||!Number.isSafeInteger(n)||n<0)throw new Error('모집 인원은 0 이상의 정수로 입력해 주세요.');next[age]=n;}state.capacity=next;return next;}
+export function recruitmentConfirmed(children){const counts=normalizeCapacity();for(const c of children){if(!c.confirmed||c.group!=='신학기')continue;let age=c.age;if(c.disability&&c.disability!=='해당 없음'){const n=Number.parseInt(c.age);age=n<=2?'0~2세 장애아':n<=5?'3~5세 장애아':'6세 이상 장애아';}if(Object.hasOwn(counts,age))counts[age]++;}return counts;}
 const copy=x=>structuredClone(x);
 export function makeState(roster){
   const children=copy(roster);
@@ -21,7 +25,7 @@ export function makeState(roster){
   [['2026-11-15','14:30','입소 가능 시기 문의'],['2026-11-13','10:05','운영시간 문의'],['2026-11-11','16:42','통학 차량 동선 문의'],['2026-11-08','09:20','반편성 일정 문의'],['2026-11-05','13:18','입소대기 신청 문의']].forEach(([date,time,purpose])=>add(null,{date,time,purpose,direction:'수신',summary:'보호자가 '+purpose.replace(' 문의','')+'에 대해 문의함.',note:'관련 내용을 안내함.'}));
   children.filter(c=>c.id.startsWith('child-')&&c.attempts).forEach(c=>add(c.id,{time:c.recent.slice(-5),result:c.contact==='미연결'||c.contact==='연락시도완료'?'미연결':'통화 완료',summary:c.contact==='미연결'||c.contact==='연락시도완료'?'상대방과 연결되지 않았습니다.':'보호자와 입소 의사를 확인함.',note:'',duration:c.contact==='미연결'?0:942,followup:c.contact==='미연결'?'재연락 필요':''}));
   const evidence=extras.slice(0,11).map((_,i)=>({id:'evidence-'+i,childId:'extra-'+i,rank:i===0?1:children.find(c=>c.id==='extra-'+i).rank,dates:i===0?['11/9','11/10','11/12']:i===1?['11/2','11/4','11/5','11/6']:i===4?['11/2','11/3','11/5','11/6','11/8']:i===10?['6/7','6/8','6/9']:['11/9','11/11','11/13'],uploaded:![0,3].includes(i)}));
-  return {version:1,children,calls,evidence,capacity:{'0세반':9,'1세반':6,'2세반':5,'3세반':3,'4세반':2,'5세반':2,'영아혼합반':2,'유아혼합반':2,'특수장애반':1},events:[],startedAt:new Date().toISOString()};
+  return {version:1,children,calls,evidence,capacity:normalizeCapacity({'0세반':9,'1세반':6,'2세반':5,'3세반':3,'4세반':2,'5세반':2}),events:[],startedAt:new Date().toISOString()};
 }
 export function historyFor(state,call){return state.calls.filter(c=>call.childId?c.childId===call.childId:!c.childId&&c.phone===call.phone).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));}
 export function saveConsultation(state,id,{note,intent,reply}){const call=state.calls.find(c=>c.id===id);if(!call)throw new Error('상담 내역을 찾을 수 없어요.');if(!intents.includes(intent))throw new Error('올바른 의사를 선택해 주세요.');call.note=note;call.intent=intent;call.followup=reply?'회신 필요':call.followup==='회신 필요'?'':call.followup;const child=state.children.find(c=>c.id===call.childId);if(child){child.intent=intent;child.note=note;child.reply=reply;}return call;}
