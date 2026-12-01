@@ -9,3 +9,5 @@
 .wave>.icon{animation:wave .8s ease infinite alternate}.wave{width:auto}.pagination button[aria-label="이전 페이지"] .icon{transform:rotate(180deg)}
 
 .table th:nth-child(2),.table td:nth-child(2){padding-left:10px;padding-right:10px;text-overflow:clip}.evidence .table td:nth-child(2){padding-left:10px}
+
+.intent-value{font-size:14px;font-weight:400;color:var(--blue);white-space:nowrap}.intent-value[data-intent="미확인"]{color:var(--muted)}.intent-value[data-intent="확인 중"]{color:var(--amber)}.intent-value[data-intent="입소 포기"]{color:var(--red)}
