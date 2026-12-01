@@ -7,3 +7,5 @@
 @media(prefers-reduced-motion:reduce){.wave i{animation:none}}
 
 .wave>.icon{animation:wave .8s ease infinite alternate}.wave{width:auto}.pagination button[aria-label="이전 페이지"] .icon{transform:rotate(180deg)}
+
+.table th:nth-child(2),.table td:nth-child(2){padding-left:10px;padding-right:10px;text-overflow:clip}.evidence .table td:nth-child(2){padding-left:10px}
